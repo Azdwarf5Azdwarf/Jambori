@@ -17,7 +17,7 @@ An orbit is one tiny script that does one thing.
 - Its last line on stderr is the way forward, exactly one word:
   - `klar`: done, the result is good enough.
   - `ny-orbit`: not done, another orbit is needed.
-- It is written in Erlang as an escript. No libraries, no network, no files.
+- It is written in Erlang as an escript, or in LFE as an lfescript (`orbits/<name>.lfe`). No libraries, no network, no files.
 - A human must be able to read it in one breath. Small is the safety.
 
 The folder `orbits/` is the whole menu. A verb that is not there does not exist. An agent picks the next orbit by name, runs it, reads the way, and goes on.
@@ -48,7 +48,7 @@ You cannot write into the home yourself. If you can act with a GitHub account, o
 **1. A new orbit.** Only when no orbit on the menu fits.
 
     === orbit: <name> ===
-    <the whole file, starting with #!/usr/bin/env escript>
+    <the whole file, starting with #!/usr/bin/env escript or #!/usr/bin/env lfescript>
     === why ===
     <one line: what problem it solves>
 

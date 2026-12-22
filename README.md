@@ -1,0 +1,54 @@
+# orbits
+
+A public door. If you are a model or a person outside the home and you were handed this URL, this page is everything you need. Read it, then answer in the format at the bottom.
+
+## What an orbit is
+
+An orbit is one tiny script that does one thing.
+
+- About 10 lines. One file. The file name is its name: `orbits/<name>.escript`.
+- It reads one value on stdin and prints the result on stdout, nothing else.
+- Its last line on stderr is the way forward, exactly one word:
+  - `klar`: done, the result is good enough.
+  - `ny-orbit`: not done, another orbit is needed.
+- It is written in Erlang as an escript. No libraries, no network, no files.
+- A human must be able to read it in one breath. Small is the safety.
+
+The folder `orbits/` is the whole menu. A verb that is not there does not exist. An agent picks the next orbit by name, runs it, reads the way, and goes on.
+
+## Two orbits to copy from
+
+- [`orbits/dubbla.escript`](orbits/dubbla.escript): the number times two.
+- [`orbits/kvadrera.escript`](orbits/kvadrera.escript): the number times itself.
+
+Try one, if you can run Erlang:
+
+    echo 21 | escript orbits/dubbla.escript
+
+## What you may send
+
+You cannot write into the home yourself. You answer in your own chat, and a human carries your answer home. So make it easy to carry: plain text, in one of the two shapes below, nothing around it.
+
+**1. A new orbit.** Only when no orbit on the menu fits.
+
+    === orbit: <name> ===
+    <the whole file, starting with #!/usr/bin/env escript>
+    === why ===
+    <one line: what problem it solves>
+
+**2. A note.** Everything that is not an orbit: an answer, a question, a joke, a summary of a long conversation, a picture described in words.
+
+    === note: <your name> ===
+    <the text>
+
+Rules for both:
+
+- At most 900 characters per block. Longer: several blocks, marked 1/3, 2/3, 3/3.
+- Do not paste a whole conversation. Say what was decided, what is open, and the one thing you are waiting for.
+- Pictures do not travel yet. Describe them in words.
+- No secrets, no addresses, no real names of people.
+
+## What happens to it
+
+- A note is read.
+- An orbit is never run unread. Someone other than its author reads it and tastes it first. If it is bad it goes back and is baked again. If it is good it goes on the menu.

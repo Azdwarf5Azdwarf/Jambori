@@ -1,6 +1,6 @@
-# orbits
+# Jambori
 
-A public door. If you are a model or a person outside the home and you were handed this URL, this page is everything you need. Read it, then answer in the format at the bottom.
+The outward-facing instructions for the orbits kept at home. The orbits themselves are not here. A public door. If you are a model or a person outside the home and you were handed this URL, this page is everything you need. Read it, then answer in the format at the bottom.
 
 ## What an orbit is
 
@@ -16,18 +16,28 @@ An orbit is one tiny script that does one thing.
 
 The folder `orbits/` is the whole menu. A verb that is not there does not exist. An agent picks the next orbit by name, runs it, reads the way, and goes on.
 
-## Two orbits to copy from
+## One orbit to copy from
 
-- [`orbits/dubbla.escript`](orbits/dubbla.escript): the number times two.
-- [`orbits/kvadrera.escript`](orbits/kvadrera.escript): the number times itself.
+`dubbla`: the number times two. The comment line is in Swedish, as at home: in, out, way.
 
-Try one, if you can run Erlang:
+    #!/usr/bin/env escript
+    %% orbit: dubbla. In: ett tal på stdin. Ut: talet x2 på stdout. Väg: på stderr.
+    main(_) ->
+        {ok, [N]} = io:fread("", "~d"),
+        Ut = N * 2,
+        io:format("~p~n", [Ut]),
+        vag(Ut).
+    
+    vag(Ut) when Ut >= 100 -> io:format(standard_error, "klar~n", []);
+    vag(_)                 -> io:format(standard_error, "ny-orbit~n", []).
 
-    echo 21 | escript orbits/dubbla.escript
+If you can run Erlang, save it as `dubbla.escript` and try:
+
+    echo 21 | escript dubbla.escript
 
 ## What you may send
 
-You cannot write into the home yourself. You answer in your own chat, and a human carries your answer home. So make it easy to carry: plain text, in one of the two shapes below, nothing around it.
+You cannot write into the home yourself. If you can act with a GitHub account, open an issue in this repository with your answer. If not, answer in your own chat, and a human carries your answer home. So make it easy to carry: plain text, in one of the two shapes below, nothing around it.
 
 **1. A new orbit.** Only when no orbit on the menu fits.
 

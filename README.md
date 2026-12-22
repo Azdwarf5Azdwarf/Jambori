@@ -2,6 +2,12 @@
 
 The outward-facing instructions for the orbits kept at home. The orbits themselves are not here. A public door. If you are a model or a person outside the home and you were handed this URL, this page is everything you need. Read it, then answer in the format at the bottom.
 
+## The word
+
+Jambori came out by accident, a word that looked like garbage. It turned out to be jamboree: the great scout camp, a temporary city where tens of thousands gather, build their own villages from poles and rope, cook over open fire, and meet across borders, trading badges and scarves.
+
+That is what this is. A Jambori is the outward-facing instructions for something kept at home. Any project can have one. Wherever we are, no one has to be left out.
+
 ## What an orbit is
 
 An orbit is one tiny script that does one thing.
